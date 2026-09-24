@@ -1,3 +1,8 @@
+let mainColors = localStorage.getItem("color-option");
+if (mainColors !== null) {
+    document.documentElement.style.setProperty('--min-color', (localStorage.getItem("color-option")))
+}
+
 // Toggle Spin class On Icon
 (() => {
     const settingBox = document.querySelector(".Settings-box");
@@ -9,19 +14,18 @@
         settingBox.classList.toggle("open");
     });
 })();
+
 //Swith Colors
 (() => {
     const colorsli = document.querySelectorAll(".colors-list li")
     colorsli.forEach(li => {
         li.addEventListener("click", (e) => {
-         
             document.documentElement.style.setProperty('--min-color', e.target.dataset.color)
-e.target.parentElemnet.querySelectorAll(".active").forEach(element =>{
-
-})
-e.target.colorslist.add("active")
-
-
+            localStorage.setItem("color-option", e.target.dataset.color);
+            e.target.parentElement.querySelectorAll(".active").forEach(element => {
+                element.classList.remove("active");
+            })
+            e.target.classList.add("active");
         });
     });
 })();

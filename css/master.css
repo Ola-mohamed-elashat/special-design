@@ -65,7 +65,7 @@ body {
     border-radius: 50%;
 }
 
-.Settings-box .option-box .colors-list li .active {
+.Settings-box .option-box .colors-list li.active {
     opacity: 1;
 }
 
