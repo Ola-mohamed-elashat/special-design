@@ -1,5 +1,11 @@
 :root {
-    --min-color: #9C27B0;
+    --min-color: #9c27b0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -15,7 +21,7 @@ body {
     width: 200px;
     z-index: 1000;
     min-height: 100vh;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .Settings-box.open {
@@ -37,22 +43,27 @@ body {
     padding: 8px 0;
     width: 30px;
     dispaly: flex;
-
 }
 
 .Settings-box .option-box {
-    padding: 20px;
+    padding: 15px;
+    text-align: center;
+    margin: 10px;
+    background-color: #eee;
+    border-radius: 10px;
 }
 
 .Settings-box .option-box h4 {
     margin: 0;
     color: #666;
+    font-size: 14px;
 }
 
 .Settings-box .option-box .colors-list {
     list-style: none;
     text-align: center;
     padding: 0;
+    margin: 10px 0 0;
 }
 
 .Settings-box .option-box .colors-list li {
@@ -60,13 +71,14 @@ body {
     height: 20px;
     background-color: #333;
     cursor: pointer;
-    opacity: .5;
+    opacity: 0.5;
     display: inline-block;
     border-radius: 50%;
 }
 
 .Settings-box .option-box .colors-list li.active {
     opacity: 1;
+    border: 3px solid #fff;
 }
 
 .Settings-box .option-box .colors-list li:first-child {
@@ -88,18 +100,34 @@ body {
 .Settings-box .option-box .colors-list li:nth-child(5) {
     background-color: #ff69b4;
 }
+.Settings-box .random-backgrounds .yes ,.Settings-box .random-backgrounds .no{
+width: 50px;
+background-color: #ff69b4;
+margin-top: 10px;
+display: inline-block;
+font-size: 12px;
+padding: 4px 10px;
+font-weight: bold;
+color: #fff;
+border-radius: 4px;
+opacity: .5;
+cursor: pointer;
+}
+.Settings-box .random-backgrounds span.active{
+    opacity: 1;
+}
 
 /*  end Settings-box" */
 /*star landing page*/
 .landing-page {
     min-height: 100vh;
-    background-image: url('../imgs/01.jpg');
+    background-image: url("../imgs/01.jpg");
     background-size: cover;
     position: relative;
 }
 
 .landing-page .overlay {
-    background-color: rgba(0, 0, 0, .6);
+    background-color: rgba(0, 0, 0, 0.6);
     position: absolute;
     width: 100%;
     height: 100%;
@@ -114,7 +142,6 @@ body {
     color: #fff;
     display: flex;
     padding: 10px;
-
 }
 
 .header-area .loge {
@@ -130,7 +157,6 @@ body {
     padding-left: 0;
     padding-right: 20px;
     font-size: 15px;
-
 }
 
 .header-area .links li {
@@ -141,7 +167,7 @@ body {
 .header-area .links li a {
     color: #fff;
     text-decoration: none;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .header-area .links li a:hover,
@@ -157,6 +183,7 @@ body {
     z-index: 2;
     color: #fff;
     text-align: center;
+    width: 100%;
 }
 
 .introduction-text h1 {

@@ -1,8 +1,18 @@
-let mainColors = localStorage.getItem("color-option");
-if (mainColors !== null) {
-    document.documentElement.style.setProperty('--min-color', (localStorage.getItem("color-option")))
-}
+(() => {
+    //check if there's local Storage coloroption
+    let mainColors = localStorage.getItem("color-option");
+    if (mainColors !== null) {
+        document.documentElement.style.setProperty('--min-color', (mainColors));
+        //remove active class from all colors list item
+        document.querySelectorAll(".colors-list li").forEach(element => {
+            element.classList.remove("active");
+            if (element.dataset.color === mainColors) {
+                element.classList.add("active");
+            }
+        });
 
+    }
+})();
 // Toggle Spin class On Icon
 (() => {
     const settingBox = document.querySelector(".Settings-box");
@@ -29,6 +39,27 @@ if (mainColors !== null) {
         });
     });
 })();
+
+
+//Swith Random Background
+(() => {
+    const randombackEl = document.querySelectorAll(".random-backgrounds span")
+    randombackEl.forEach(span => {
+        span.addEventListener("click", (e) => {
+            e.target.parentElement.querySelectorAll(".active").forEach(element => {
+                element.classList.remove("active");
+            })
+            e.target.classList.add("active");
+        });
+    });
+})();
+
+
+
+
+
+
+
 
 (() => {
     //Select landingpage Element
