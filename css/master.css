@@ -8,8 +8,19 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "Open Sans", sans-serif;
+}
+
+.container {
+    width: 1170px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin: auto;
 }
 
 /*  start Settings-box" */
@@ -42,7 +53,7 @@ body {
 .Settings-box .toggle-Settings .fa-gear {
     padding: 8px 0;
     width: 30px;
-    dispaly: flex;
+    display: flex;
 }
 
 .Settings-box .option-box {
@@ -78,7 +89,6 @@ body {
 
 .Settings-box .option-box .colors-list li.active {
     opacity: 1;
-    border: 3px solid #fff;
 }
 
 .Settings-box .option-box .colors-list li:first-child {
@@ -100,20 +110,23 @@ body {
 .Settings-box .option-box .colors-list li:nth-child(5) {
     background-color: #ff69b4;
 }
-.Settings-box .random-backgrounds .yes ,.Settings-box .random-backgrounds .no{
-width: 50px;
-background-color: #ff69b4;
-margin-top: 10px;
-display: inline-block;
-font-size: 12px;
-padding: 4px 10px;
-font-weight: bold;
-color: #fff;
-border-radius: 4px;
-opacity: .5;
-cursor: pointer;
+
+.Settings-box .random-backgrounds .yes,
+.Settings-box .random-backgrounds .no {
+    width: 50px;
+    background-color: var(--min-color);
+    margin-top: 10px;
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 10px;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 4px;
+    opacity: .5;
+    cursor: pointer;
 }
-.Settings-box .random-backgrounds span.active{
+
+.Settings-box .random-backgrounds span.active {
     opacity: 1;
 }
 
@@ -202,3 +215,166 @@ cursor: pointer;
 }
 
 /*end landing page */
+/* start About Us  */
+.about-us {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    display: flex;
+}
+
+.about-us .info-box {
+    flex: 1;
+    padding: 30px;
+
+}
+
+.about-us .info-box h2 {
+    font-weight: bold;
+    font-size: 30px;
+    color: var(--min-color);
+    margin: 0 0 10px;
+}
+
+.about-us .info-box p {
+    line-height: 1.8;
+    color: #767676;
+    margin: 0;
+}
+
+.about-us .image-box {
+    flex: 1;
+    text-align: center;
+}
+
+.about-us .image-box img {
+    width: 250px;
+}
+
+/* end About Us  */
+/* start Our Skills */
+.skills {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: #eee;
+}
+
+.skills h2 {
+    font-weight: bold;
+    font-size: 30px;
+    color: var(--min-color);
+    margin: 0 0 50px;
+    text-align: center;
+}
+
+.skills .skill-box {
+    display: flex;
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.skills .skill-box .skill-name {
+    font-weight: bold;
+    text-align: center;
+    line-height: 30px;
+    width: 100px;
+}
+
+.skills .skill-box .skill-progress {
+
+    width: calc(100% - 110px);
+    background-color: #f6f6f6;
+    height: 30px;
+    width: 100%;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skills .skill-box .skill-progress span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background-color: var(--min-color);
+    transition: all .5s;
+}
+
+/* end Our Skills */
+/* star Gallery */
+.gallery {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.gallery h2 {
+    font-weight: bold;
+    font-size: 30px;
+    color: var(--min-color);
+    margin: 0 0 50px;
+    text-align: center;
+}
+
+.gallery .images-box {
+    text-align: center;
+}
+
+.gallery .images-box img {
+    width: 200px;
+    padding: 3px;
+    background-color: #f6f6f6;
+    border: 1px solid #ccc;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.popup-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #333;
+    border: 1px solid #ccc;
+    padding: 20px;
+    z-index: 1001;
+}
+
+.popup-box img {
+    max-width: 100%;
+}
+
+.popup-box h3 {
+    font-weight: bolder;
+    text-align: center;
+    margin: 0 0 20px;
+    color: var(--min-color);
+}
+
+.close-button {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #777;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* end Gallery */
