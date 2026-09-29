@@ -42,8 +42,29 @@
 })();
 
 (() => {
-
     let backgroundInterval;
+    const randombackEl = document.querySelectorAll(".random-backgrounds span");
+    function getStateFromStroage() {
+        return window.localStorage.getItem("random-background") || 'yes';
+    }
+    function getActiveImage() {
+        return window.localStorage.getItem("active-img") || '01.jpg';
+    }
+
+    (() => {
+        randombackEl.forEach((e) => {
+            e.classList.remove("active");
+            if (e.dataset.backgrounds === getStateFromStroage()) {
+                e.classList.add("active");
+            }
+        })
+    })();
+
+    (() => {
+        const landingpage = document.querySelector(".landing-page");
+        landingpage.style.backgroundImage = 'url("imgs/' + getActiveImage() + '")'
+    })();
+
     //Select landingpage Element
     function randomizeImgs() {
         const landingpage = document.querySelector(".landing-page");
@@ -52,14 +73,15 @@
         backgroundInterval = setInterval(() => {
             // Get Random Number
             const randomNumber = Math.floor(Math.random() * imgsArray.length);
-
+            window.localStorage.setItem("active-img", imgsArray[randomNumber])
             //Ghange backgroundImage Image Url
-            landingpage.style.backgroundImage = 'url("imgs/' + imgsArray[randomNumber] + '")'
-        }, 10000);
+            landingpage.style.backgroundImage = 'url("imgs/' + getActiveImage() + '")'
+
+        }, 1000);
+
     }
     //Swith Random Background
     function setValueInStorage() {
-        const randombackEl = document.querySelectorAll(".random-backgrounds span")
         randombackEl.forEach(span => {
             span.addEventListener("click", (e) => {
                 e.target.parentElement.querySelectorAll(".active").forEach(element => {
@@ -73,11 +95,11 @@
     }
 
     function isRandom() {
-        const isRandomFromStroage = window.localStorage.getItem("random-background");
-        isRandomFromStroage == 'yes'
+        getStateFromStroage() === 'yes'
             ? randomizeImgs()
             : clearInterval(backgroundInterval);
     }
+    isRandom();
     setValueInStorage();
 })();
 //select skills selector
@@ -99,62 +121,71 @@
 })();
 
 //create popup with the imge
+(() => {
+    let ourGallery = document.querySelectorAll(".gallery img");
 
-let ourGallery = document.querySelectorAll(".gallery img");
+    ourGallery.forEach(img => {
+        img.addEventListener('click', (e) => {
 
-ourGallery.forEach(img => {
-    img.addEventListener('click', (e) => {
+            //create overlay element
 
-        //create overlay element
+            let overlay = document.createElement("div");
 
-        let overlay = document.createElement("div");
+            overlay.className = 'popup-overlay';
 
-        overlay.className = 'popup-overlay';
-
-        document.body.appendChild(overlay);
-        //create the popup
-        let popupBox = document.createElement("div");
-        popupBox.className = 'popup-box';
-        //create the imge
+            document.body.appendChild(overlay);
+            //create the popup
+            let popupBox = document.createElement("div");
+            popupBox.className = 'popup-box';
+            //create the imge
 
 
-        if (img.alt !== null) {
-            let imgHeading = document.createElement("h3");
-            let imgText = document.createTextNode(img.alt);
+            if (img.alt !== null) {
+                let imgHeading = document.createElement("h3");
+                let imgText = document.createTextNode(img.alt);
 
-            imgHeading.appendChild(imgText);
+                imgHeading.appendChild(imgText);
 
-            popupBox.appendChild(imgHeading);
+                popupBox.appendChild(imgHeading);
+
+            }
+            let popupImage = document.createElement("img");
+            popupImage.src = img.src;
+            popupBox.appendChild(popupImage);
+
+            document.body.appendChild(popupBox);
+
+            //create the close span
+            let closeButton = document.createElement("span");
+            let closeButtonText = document.createTextNode("x");
+
+            closeButton.appendChild(closeButtonText);
+
+            closeButton.className = 'close-button';
+
+            popupBox.appendChild(closeButton);
+        })
+    });
+    // close popup
+    document.addEventListener("click", function (e) {
+
+        if (
+            e.target.className == "close-button" ||
+            e.target.className == "popup-overlay"
+        ) {
+
+            document.querySelector(".popup-box").remove();
+            document.querySelector(".popup-overlay").remove();
 
         }
-        let popupImage = document.createElement("img");
-        popupImage.src = img.src;
-        popupBox.appendChild(popupImage);
-
-        document.body.appendChild(popupBox);
-
-        //create the close span
-        let closeButton = document.createElement("span");
-        let closeButtonText = document.createTextNode("x");
-
-        closeButton.appendChild(closeButtonText);
-
-        closeButton.className = 'close-button';
-
-        popupBox.appendChild(closeButton);
+    });
+})();
+//select all Bullets
+const allBullets = document.querySelectorAll(".nav-bullets .bullet")
+allBullets.forEach(bullet =>{
+    bullet.addEventListener("click",(e) =>{
+document.querySelector(e.target.dataset.section).scrollIntoView({
+    behavior:'smooth'
+})
     })
-});
-// close popup
-document.addEventListener("click", function (e) {
-
-    if (
-        e.target.className == "close-button" ||
-        e.target.className == "popup-overlay"
-    ) {
-
-        document.querySelector(".popup-box").remove();
-        document.querySelector(".popup-overlay").remove();
-
-    }
-
-});
+})
