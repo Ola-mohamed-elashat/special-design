@@ -33,10 +33,7 @@
         li.addEventListener("click", (e) => {
             document.documentElement.style.setProperty('--min-color', e.target.dataset.color)
             localStorage.setItem("color-option", e.target.dataset.color);
-            e.target.parentElement.querySelectorAll(".active").forEach(element => {
-                element.classList.remove("active");
-            })
-            e.target.classList.add("active");
+            handleactive(e)
         });
     });
 })();
@@ -77,17 +74,14 @@
             //Ghange backgroundImage Image Url
             landingpage.style.backgroundImage = 'url("imgs/' + getActiveImage() + '")'
 
-        }, 1000);
+        }, 10000);
 
     }
     //Swith Random Background
     function setValueInStorage() {
         randombackEl.forEach(span => {
             span.addEventListener("click", (e) => {
-                e.target.parentElement.querySelectorAll(".active").forEach(element => {
-                    element.classList.remove("active");
-                })
-                e.target.classList.add("active");
+                handleactive(e)
                 window.localStorage.setItem("random-background", e.target.dataset.backgrounds);
                 isRandom();
             });
@@ -180,12 +174,79 @@
         }
     });
 })();
-//select all Bullets
-const allBullets = document.querySelectorAll(".nav-bullets .bullet")
-allBullets.forEach(bullet =>{
-    bullet.addEventListener("click",(e) =>{
-document.querySelector(e.target.dataset.section).scrollIntoView({
-    behavior:'smooth'
-})
-    })
-})
+(() => {
+    //select all Bullets and allLinks
+    const allBullets = document.querySelectorAll(".nav-bullets .bullet");
+    const allLinks = document.querySelectorAll(".links a");
+
+    function scrollToSomewhere(elements) {
+
+        elements.forEach(element => {
+
+            element.addEventListener("click", (e) => {
+
+                e.preventDefault();
+
+                document.querySelector(e.target.dataset.section).scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            });
+
+        });
+
+    }
+
+    scrollToSomewhere(allBullets);
+    scrollToSomewhere(allLinks);
+})();
+// handle active state
+function handleactive(ev) {
+    ev.target.parentElement.querySelectorAll(".active").forEach(element => {
+        element.classList.remove("active");
+    });
+    ev.target.classList.add("active");
+}
+
+let bulletsSpan = document.querySelectorAll(".bullets-option span");
+
+let bulletscontainer = document.querySelector(".nav-bullets");
+let bulletslocalitem = localStorage.getItem("bullets-option");
+if (bulletslocalitem !== null) {
+    bulletsSpan.forEach(span => {
+        span.classList.remove("active");
+    });
+
+    if (bulletslocalitem === 'block') {
+        bulletscontainer.style.display = "block";
+        document.querySelector(".bullets-option .yes").classList.add("active")
+    } else {
+        bulletscontainer.style.display = "none";
+        document.querySelector(".bullets-option .no").classList.add("active")
+
+    }
+}
+bulletsSpan.forEach(span => {
+    span.addEventListener("click", (e) => {
+        if (span.dataset.display === "show") {
+            bulletscontainer.style.display = "block";
+            localStorage.setItem("bullets-option", "block")
+
+        } else {
+            bulletscontainer.style.display = "none";
+            localStorage.setItem("bullets-option", "none")
+        }
+        handleactive(e);
+
+    });
+
+}); 
+//Reset button
+document.querySelector(".reset-option").onclick = function(){
+    // localStorage.clear()
+    localStorage.removeItem("color-option");
+    localStorage.removeItem("bullets-option");
+    localStorage.removeItem("random-background");
+     window.location.reload();
+
+};

@@ -44,32 +44,48 @@
                     <span class="no" data-backgrounds=no>No</span>
                 </div>
             </div>
+            <div class="option-box">
+                <h4>Show Bullets</h4>
+                <div class="bullets-option">
+                    <span class="yes active" data-display="show">Yes</span>
+                    <span class="no" data-display="hide">No</span>
+                </div>
+            </div>
+            <button class="reset-option">Reset Option</button>
         </div>
     </div>
     <!-- end Settings Box -->
     <!-- start Nav Bullets -->
     <div class="nav-bullets">
-        <div class="bullet" data-section =".about-us">
+
+        <div class="bullet" data-section=".about-us">
             <div class="tooltip">About Us</div>
         </div>
-        <div class="bullet" date-section=".Our Skills">
+
+        <div class="bullet" data-section=".skills">
             <div class="tooltip">Our Skills</div>
         </div>
-        <div class="bullet" date-section=".Gallery">
+
+        <div class="bullet" data-section=".gallery">
             <div class="tooltip">Our Gallery</div>
         </div>
-        <div class="bullet" date-section=".Features">
+
+        <div class="bullet" data-section=".features">
             <div class="tooltip">Our Features</div>
         </div>
-        <div class="bullet" date-section=".testimonials">
-            <div class="tooltip">testimonials</div>
+
+        <div class="bullet" data-section=".testimonials">
+            <div class="tooltip">Testimonials</div>
         </div>
-        <div class="bullet" date-section=".Contact Us">   
+
+        <div class="bullet" data-section=".contact-us">
             <div class="tooltip">Contact Us</div>
         </div>
-        <div class="bullet" date-section=".timeline">
-            <div class="tooltip">timeline</div>
+
+        <div class="bullet" data-section=".timeline">
+            <div class="tooltip">Timeline</div>
         </div>
+
     </div>
     <!-- end Nav Bullets -->
     <!-- star landing page -->
@@ -79,10 +95,13 @@
             <div class="header-area">
                 <div class="loge">Special Design</div>
                 <ul class="links">
-                    <li><a href="#" class="active">About</a></li>
-                    <li><a href="#">Service</a></li>
-                    <li><a href="#">Products</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="#" class="active" data-section=".about-us">About</a></li>
+                    <li><a href="#" data-section=".skills">Skills</a></li>
+                    <li><a href="#" data-section=".gallery">Gallery</a></li>
+                    <li><a href="#" data-section=".features">Features</a></li>
+                    <li><a href="#" data-section=".timeline">Timeline</a></li>
+                    <li><a href="#" data-section=".testimonials">Testimonials</a></li>
+                    <li><a href="#" data-section=".contact-us">Contact Us</a></li>
                 </ul>
             </div>
         </div>
@@ -254,7 +273,7 @@
     <div class="testimonials">
         <div class="container">
 
-            <h2>testimonials</h2>
+            <h2>Testimonials</h2>
 
             <div class="ts-boxes">
                 <div class="ts-box">
@@ -289,7 +308,33 @@
         </div>
     </div>
     <!-- end Testimonials -->
-
+    <!-- start Contact Us -->
+    <div class="contact">
+        <div class="overlay"></div>
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form action="">
+                <div class="left">
+                    <input type="text" placeholder="Your Name" name="username">
+                    <input type="text" placeholder="Your Phone" name="Phone">
+                    <input type="text" placeholder="Your Email" name="email">
+                    <input type="text" placeholder="Your Subject" name="subject">
+                </div>
+                <div class="right">
+                    <textarea name="message" placeholder="Your Message"></textarea>
+                    <input type="submit" value="send">
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- end Contact Us -->
+    <!-- start Footer  -->
+    <footer>
+        <div class="text">
+            Created With Love By <span>Osama Elzero</span> &amp; <span>ola mohamed</span>
+        </div>
+    </footer>
+    <!-- end Footer  -->
 
     <script src="js/master.js"></script>
 </body>
