@@ -8,16 +8,12 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     font-family: "Open Sans", sans-serif;
 }
 
 .container {
-    width: 1170px;
+    /* width: 1170px; */
     padding-left: 15px;
     padding-right: 15px;
     margin: auto;
@@ -229,13 +225,15 @@ body {
     font-weight: bold;
 }
 
+.header-area .links-container {
+    width: 100%;
+    text-align: right;
+}
+
 .header-area .links {
     list-style: none;
     width: 100%;
-    text-align: right;
     padding-left: 0;
-    padding-right: 20px;
-    font-size: 15px;
 }
 
 .header-area .links li {
@@ -253,7 +251,21 @@ body {
 .header-area .links li a.active:hover {
     color: var(--min-color);
 }
-
+.header-area .toggle-menu{
+background: none;
+border: none;
+width:40px;
+cursor: pointer;
+margin-top: 15px;
+display: none;
+}
+.header-area .toggle-menu span{
+    display: block;
+    width: 100%;
+    background: #fff;
+    height: 4px;
+    margin-bottom: 4px;
+}
 .introduction-text {
     position: absolute;
     left: 50%;
@@ -279,7 +291,14 @@ body {
     font-size: 20px;
     margin: 0;
 }
-
+@media(max-width: 991px){
+    .header-area .links {
+        display: none;
+    }
+    .header-area .toggle-menu{
+        display: inline-block;
+    }
+}
 /*end landing page */
 /* start About Us  */
 .about-us {
@@ -788,15 +807,45 @@ body {
     opacity: 0;
     transition: 0.3s;
 }
+
 /* end Contact Us */
 /* start Footer  */
-.text{
+.text {
     background-color: #333;
     color: #fff;
-    padding:20px ;
+    padding: 20px;
     text-align: center;
 }
-footer .text span{
+
+footer .text span {
     color: var(--min-color);
 }
+
 /* end Footer  */
+
+/* start grid system */
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* end grid system */
