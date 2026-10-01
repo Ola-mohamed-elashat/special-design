@@ -240,13 +240,55 @@ bulletsSpan.forEach(span => {
 
     });
 
-}); 
+});
 //Reset button
-document.querySelector(".reset-option").onclick = function(){
+document.querySelector(".reset-option").onclick = function () {
     // localStorage.clear()
     localStorage.removeItem("color-option");
     localStorage.removeItem("bullets-option");
     localStorage.removeItem("random-background");
-     window.location.reload();
+    window.location.reload();
 
 };
+
+//toggle-menu
+let toggleBtn = document.querySelector(".toggle-menu");
+let links = document.querySelector(".links");
+
+toggleBtn.onclick = function (e) {
+    e.stopPropagation();
+
+    this.classList.toggle("menu-activ");
+    links.classList.toggle("open");
+};
+
+links.onclick = function (e) {
+    e.stopPropagation();
+};
+
+document.onclick = function () {
+    toggleBtn.classList.remove("menu-activ");
+    links.classList.remove("open");
+};
+
+
+let nums = document.querySelectorAll(".stats .number");
+let statsSection = document.querySelector(".stats");
+let started = false;
+
+window.onscroll = function () {
+    if (window.scrollY >= (statsSection.offsetTop - 300)) {
+        if(!started) 
+            nums.forEach((num) => starCount(num));
+        started = true;
+    }
+};
+
+function starCount(el) {
+    let goal = el.dataset.goal;
+    let count = setInterval(() => {
+        el.textContent++;
+        if (el.textContent == goal)
+            clearInterval(count)
+    }, 2000 / goal)
+}
